@@ -1,0 +1,8 @@
+{
+  "name": "Sonora",
+  "description": "Sonora music streaming and AI song analysis platform with authentication, MongoDB, REST APIs, Redis cache, and browser extension.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

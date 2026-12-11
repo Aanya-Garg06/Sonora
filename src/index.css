@@ -1,0 +1,130 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --harmony-accent: #B86B77;
+  --harmony-accent-hover: #9E5561;
+  --harmony-accent-soft: #F3E3E4;
+  --harmony-canvas: #FAF3EE;
+  --harmony-sidebar: #F5ECE6;
+  --harmony-card: #FFFBF8;
+  --harmony-text: #352427;
+  --harmony-muted: #7C6267;
+  --harmony-border: rgba(145, 98, 106, 0.16);
+}
+
+.dark {
+  --harmony-canvas: #171214;
+  --harmony-sidebar: #1F181B;
+  --harmony-card: #261E22;
+  --harmony-text: #F6ECEE;
+  --harmony-muted: #B9A3A8;
+  --harmony-border: rgba(244, 212, 218, 0.14);
+}
+
+@layer base {
+  html,
+  body {
+    font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+    background-color: var(--harmony-canvas);
+    color: var(--harmony-text);
+    transition: background-color 200ms ease, color 200ms ease;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+.font-display {
+  font-family: "Playfair Display", Georgia, serif;
+}
+
+.font-script {
+  font-family: "Caveat", cursive;
+}
+
+.font-mono-nums {
+  font-family: "JetBrains Mono", monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle paper grain & polaroid framing */
+.polaroid-frame {
+  background-color: #fffdfb;
+  padding: 8px 8px 18px 8px;
+  box-shadow: 0 8px 24px rgba(72, 42, 48, 0.08);
+  border: 1px solid rgba(145, 98, 106, 0.14);
+}
+
+.dark .polaroid-frame {
+  background-color: #2d2327;
+  border-color: rgba(244, 212, 218, 0.15);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+.washi-tape {
+  background: linear-gradient(
+    90deg,
+    rgba(243, 216, 220, 0.72),
+    rgba(250, 232, 224, 0.85)
+  );
+  border-left: 1px dashed rgba(184, 107, 119, 0.25);
+  border-right: 1px dashed rgba(184, 107, 119, 0.25);
+}
+
+.dark .washi-tape {
+  background: linear-gradient(
+    90deg,
+    rgba(184, 107, 119, 0.35),
+    rgba(210, 140, 152, 0.42)
+  );
+}
+
+/* Custom sleek range slider */
+input[type="range"].harmony-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type="range"].harmony-slider::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 999px;
+}
+
+input[type="range"].harmony-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 12px;
+  width: 12px;
+  border-radius: 9999px;
+  background: var(--harmony-accent);
+  margin-top: -4px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+}
+
+/* Thin subtle scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(145, 98, 106, 0.24);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(145, 98, 106, 0.42);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
